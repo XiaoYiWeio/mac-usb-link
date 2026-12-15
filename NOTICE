@@ -1,0 +1,11 @@
+Mac USB Link
+Copyright 2026 Mac USB Link contributors
+
+Includes relay code from Gnirehtet, Copyright (C) 2017 Genymobile.
+https://github.com/Genymobile/gnirehtet/tree/v2.5.1
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The build changes Router.java and AbstractConnection.java to restrict local
+destinations and route DNS to the Mac's resolvers. The Android app, macOS
+agent, installer and Unix-domain socket adapter are part of Mac USB Link.
+This project is independent of Genymobile, Google, Apple and Xiaomi.

@@ -1,0 +1,7 @@
+<resources>
+  <style name="Link" parent="android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorAccent">#215ACC</item>
+    <item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar">true</item>
+    <item name="android:windowBackground">#F2F5FB</item><item name="android:forceDarkAllowed">false</item>
+  </style>
+</resources>
