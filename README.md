@@ -57,7 +57,7 @@ bash "$HOME/Downloads/MacUSBLink-setup.sh" --uninstall
 
 ## 常见问题
 
-- **找不到手机**　确认线缆支持传输数据，手机已解锁并允许调试。断开其他 USB 调试设备，更新 Platform-Tools。无线 ADB 不参与配对。
+- **手机需打开 USB 调试**　在手机的「开发者选项」中开启「USB 调试」，使用支持数据传输的 USB 线连接 Mac。首次配对时只接这一台手机，解锁后在手机上允许这台 Mac 调试。
 - **提示应用安装失败**　检查手机上的安装确认。自行构建的 APK 与发行版使用不同签名，无法互相覆盖。卸载旧应用会清除应用设置。Mac 助手安装失败时会尝试恢复之前的助手文件，已完成的手机应用安装会保留。
 - **连上了却打不开网页**　确认 Mac 能直接联网且有 IPv4 DNS，手机没有其他 VPN 占用。Mac 浏览器或系统的 HTTP 代理设置不会自动复制给手机。网络检测仅代表到检测站的访问情况，可再用手机浏览器验证。
 - **不能自动重连**　检查 Mac 登录项是否允许后台运行、手机的「插线自动连接」是否已打开，以及系统是否限制了应用后台启动。可手动打开应用，重新拔插后点「连接 Mac」。
@@ -67,7 +67,8 @@ bash "$HOME/Downloads/MacUSBLink-setup.sh" --uninstall
 
 - 只在允许共享的网络和自己的可信设备上使用。USB 调试赋予电脑较高权限，请核对授权提示。遵守所在组织的网络和设备管理规定。
 - 手机上的 Android VPN 接口将流量经 USB 交给 Mac。Mac 通过本地 Unix 套接字接收流量，用新连接生成的随机令牌校验接入。项目没有自建云端 VPN 服务，也不在局域网开放转发端口。
-- Mac 使用当前网络的 IPv4 DNS 解析域名。只有点「测试网络」才会由本应用发起到 `https://connect.rom.miui.com/generate_204` 的检测请求，检测站可看到出口 IP。
+- **日常联网**　Mac 使用当前网络的 IPv4 DNS 解析域名。USB 转发无需 MIUI，也不依赖小米的检测服务。
+- **可选的网络检测**　只有点「测试网络」时，应用才会向小米的 `https://connect.rom.miui.com/generate_204` 发送 HTTPS 检测请求。收到 HTTP 204 就表示能访问该站点。检测站可看到此次请求的出口 IP。跳过检测不影响上网。
 - Mac 在 `~/Library/Application Support/Mac USB Link/` 下保存助手文件和配对手机序列号，在 `~/Library/LaunchAgents/local.usb.maclink.plist` 注册当前用户的登录项。请勿在公开反馈中泄露设备序列号、令牌或完整 ADB 输出。
 
 ## 从源码构建
